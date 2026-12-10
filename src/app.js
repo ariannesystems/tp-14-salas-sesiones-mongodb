@@ -10,6 +10,7 @@ const { crearManejadorErrores } = require("./middleware/errores");
 const { crearControladorReservas } = require("./controladores/reservas");
 const { crearRouterReservas } = require("./rutas/reservas");
 const { crearRouterReservasApi } = require("./rutas/reservas-api");
+const { crearRouterAuth, crearRouterAuthApi } = require("./rutas/auth");
 
 function crearApp({ servicioReservas, formatoRegistro }) {
   const app = express();
@@ -24,6 +25,11 @@ function crearApp({ servicioReservas, formatoRegistro }) {
   app.use(express.static(path.join(__dirname, "..", "public")));
   app.use(express.urlencoded({ extended: false }));
   app.use(express.json());
+
+  //Rutas de autenticacion de usuarios
+  app.use("/auth", crearRouterAuth());
+  app.use("/api/auth", crearRouterAuthApi());
+
   app.get("/", (req, res) => {
     res.render("inicio", { titulo: "Reservas de salas de estudio" });
   });

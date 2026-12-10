@@ -5,12 +5,14 @@ const {
 } = require("./config/base-datos");
 
 const { crearServicioReservasMongo } = require("./servicios/reservas-mongo");
+const { Usuario } = require("./modelos/usuario");
 
 const { crearApp } = require("./app");
 
 async function main() {
   const { puerto, formatoRegistro } = leerConfiguracion();
   await conectarBaseDatos();
+  await Usuario.init();
   const servicioReservas = crearServicioReservasMongo();
   const app = crearApp({ servicioReservas, formatoRegistro });
 
