@@ -92,20 +92,12 @@ Si la base está vacía: registrar una cuenta, iniciar sesión y crear por formu
 
 ### API (Postman, colección "TP 14", Authorization: No Auth)
 
-| #   | Solicitud                                                 | Esperado            | Observado        |
-| --- | --------------------------------------------------------- | ------------------- | ---------------- |
-| 1   | POST `/api/auth/registro` con `{"email","clave"}` válidos | 201, `id` y `email` | 201 "usuario": { |
+| #   | Solicitud                                                 | Esperado            | Observado |
+| --- | --------------------------------------------------------- | ------------------- | --------- |
+| 1   | POST `/api/auth/registro` con `{"email","clave"}` válidos | 201, `id` y `email` |           |
 
-        "id": "6b1b56dcaca570eb1a819e7c",
-        "email": "estudiante1@example.com"
-    }      |
-
-| 2 | Repetir el registro | 409 | 409 "error": "No se pudo registrar ese email. Usá otro o iniciá sesión."
-|
-| 3 | POST `/api/auth/login` con el mismo JSON | 200 y cookie `reservas.sid` | 200 "usuario": {
-"id": "6b1b56dcaca570eb1a819e7c",
-"email": "estudiante1@example.com"
-}|
+| 2 | Repetir el registro | 409 | |
+| 3 | POST `/api/auth/login` con el mismo JSON | 200 y cookie `reservas.sid` | |
 | 4 | GET `/api/auth/sesion` | 200, `id` y `email`, sin `clave` ni `claveHash` | |
 | 5 | Crear una reserva válida (con sesión) | 201 y ID guardado | |
 | 6 | Cambio permitido (PATCH) y verificación en la web | 200; el cambio se ve en la web | |
