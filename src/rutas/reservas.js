@@ -1,3 +1,4 @@
+const { exigirSesion } = require("../middleware/autenticacion");
 const express = require("express");
 const {
   prepararAreaReservas,
@@ -9,15 +10,27 @@ function crearRouterReservas(controladorReservas) {
 
   router.use(prepararAreaReservas);
   router.get("/", controladorReservas.listar);
-  router.get("/nueva", controladorReservas.mostrarFormulario);
-  router.get("/:id/editar", controladorReservas.mostrarEdicion);
-  router.post("/:id/editar", controladorReservas.guardarEdicion);
+  router.get("/nueva", exigirSesion, controladorReservas.mostrarFormulario);
+  router.get("/:id/editar", exigirSesion, controladorReservas.mostrarEdicion);
+  router.post("/:id/editar", exigirSesion, controladorReservas.guardarEdicion);
   router.get("/:id", controladorReservas.mostrarDetalle);
-  router.post("/", validarReservas, controladorReservas.crear);
-  router.get("/:id/estado", controladorReservas.mostrarCambioParcial);
-  router.post("/:id/estado", controladorReservas.guardarCambioParcial);
-  router.get("/:id/eliminar", controladorReservas.mostrarEliminacion);
-  router.post("/:id/eliminar", controladorReservas.eliminarWeb);
+  router.post("/", exigirSesion, validarReservas, controladorReservas.crear);
+  router.get(
+    "/:id/estado",
+    exigirSesion,
+    controladorReservas.mostrarCambioParcial,
+  );
+  router.post(
+    "/:id/estado",
+    exigirSesion,
+    controladorReservas.guardarCambioParcial,
+  );
+  router.get(
+    "/:id/eliminar",
+    exigirSesion,
+    controladorReservas.mostrarEliminacion,
+  );
+  router.post("/:id/eliminar", exigirSesion, controladorReservas.eliminarWeb);
 
   return router;
 }

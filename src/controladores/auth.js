@@ -1,3 +1,4 @@
+const { nombreCookie, opcionesCookie } = require("../config/sesion");
 const usuarios = require("../servicios/usuarios");
 
 function esApi(req) {
@@ -22,11 +23,54 @@ function manejarErrorAuth(error, req, res, next) {
   if (esApi(req))
     return res.status(error.estadoAuth).json({ error: error.message });
   const email = typeof req.body?.email === "string" ? req.body.email : "";
-  res.status(error.estadoAuth).render("auth/registro", {
-    titulo: "Crear cuenta",
-    error: error.message,
-    email,
+  const esLogin = req.path === "/login";
+  res
+    .status(error.estadoAuth)
+    .render(esLogin ? "auth/login" : "auth/registro", {
+      titulo: esLogin ? "Iniciar sesión" : "Crear cuenta",
+      error: error.message,
+      email,
+    });
+}
+
+function mostrarLogin(req, res) {
+  res.render("auth/login", { titulo: "Iniciar sesión", error: "", email: "" });
+}
+
+async function ingresar(req, res, next) {
+  const usuario = await usuarios.autenticar(req.body);
+  req.session.regenerate((error) => {
+    if (error) return next(error);
+    req.session.usuario = usuario;
+    req.session.save((fallo) => {
+      if (fallo) return next(fallo);
+      if (esApi(req)) return res.json({ usuario });
+      res.redirect(303, "/reservas");
+    });
   });
 }
 
-module.exports = { mostrarRegistro, registrar, manejarErrorAuth };
+function verSesion(req, res) {
+  if (!req.session.usuario)
+    return res.status(401).json({ error: "Iniciá sesión." });
+  res.json({ usuario: req.session.usuario });
+}
+
+function salir(req, res, next) {
+  req.session.destroy((error) => {
+    if (error) return next(error);
+    res.clearCookie(nombreCookie, opcionesCookie);
+    if (esApi(req)) return res.sendStatus(204);
+    res.redirect(303, "/auth/login");
+  });
+}
+
+module.exports = {
+  mostrarRegistro,
+  registrar,
+  mostrarLogin,
+  ingresar,
+  verSesion,
+  salir,
+  manejarErrorAuth,
+};

@@ -4,7 +4,9 @@
     <header class="contenedor-principal__encabezado">
         <h1 class="contenedor-principal__titulo"><%= titulo %></h1>
         <div class="contenedor-principal__acciones">
-            <a class="boton" href="/reservas/nueva">Agregar reservas</a>
+            <% if (usuario) { %>
+                <a class="boton" href="/reservas/nueva">Agregar reservas</a>
+            <% } %>
         </div>
     </header>
 

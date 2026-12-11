@@ -37,15 +37,13 @@
 
   <!-- 3. Controles -->
   <div class="contenedor-principal__controles">
-    <a class="boton" href="/reservas/<%= reserva.id %>/editar"
-      >Editar reserva</a
-    >
-    <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/estado"
-      >Cambiar estado</a
-    >
-    <a class="boton boton--claro" href="/reservas">Volver a la lista</a>
-    <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/eliminar"
-      >Eliminar reserva</a
-    >
+    <% if (usuario) { %>
+      <a class="boton" href="/reservas/<%= reserva.id %>/editar">Editar reserva</a>
+      <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/estado">Cambiar estado</a>
+      <a class="boton boton--claro" href="/reservas/<%= reserva.id %>/eliminar"
+        >Eliminar reserva</a>
+   <% } %>
+
+      <a class="boton boton--claro" href="/reservas">Volver a la lista</a>
   </div>
 </section>

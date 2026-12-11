@@ -257,7 +257,7 @@ a {
 .boton--claro:hover {
   background: var(--verde-oscuro);
   border-color: var(--verde-oscuro);
-  color: var(--color-texto-claro);
+  color: var(--color-fondo-claro);
 }
 
 /* Deshabilitado */
@@ -265,6 +265,34 @@ a {
 .boton[aria-disabled="true"] {
   opacity: 0.45;
   pointer-events: none;
+}
+
+/* Variante clara: fondo claro y contorno verde */
+.boton-sesion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 1rem;
+  border: 2px solid var(--verde-oscuro);
+  border-radius: 999px;
+  background: var(--color-fondo-claro);
+  color: var(--color-texto-claro);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.boton-sesion:hover {
+  background: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
+  color: var(--color-fondo-claro);
 }
 
 /* COMO USAR LOS BOTONES
