@@ -83,8 +83,8 @@ Si la base está vacía: registrar una cuenta, iniciar sesión y crear por formu
 | --------------------- | -------------------------- |
 | Email                 | `estudiante@example.com`   |
 | Clave                 | `Aula-14-clave-demo`       |
-| ID reserva            | `6b19c3487cc0338c0e3010a6` |
-| ID reserva desechable | `6b19daa7198b77cce644ebc7` |
+| ID reserva            | `6b1b5087b9ed993b84d927cf` |
+| ID reserva desechable | `6b1b4e5cb9ed993b84d927cd` |
 
 ## Matriz de comprobaciones
 
@@ -92,20 +92,29 @@ Si la base está vacía: registrar una cuenta, iniciar sesión y crear por formu
 
 ### API (Postman, colección "TP 14", Authorization: No Auth)
 
-| #   | Solicitud                                                 | Esperado                                        | Observado |
-| --- | --------------------------------------------------------- | ----------------------------------------------- | --------- |
-| 1   | POST `/api/auth/registro` con `{"email","clave"}` válidos | 201, `id` y `email`                             |           |
-| 2   | Repetir el registro                                       | 409                                             |           |
-| 3   | POST `/api/auth/login` con el mismo JSON                  | 200 y cookie `reservas.sid`                     |           |
-| 4   | GET `/api/auth/sesion`                                    | 200, `id` y `email`, sin `clave` ni `claveHash` |           |
-| 5   | Crear una reserva válida (con sesión)                     | 201 y ID guardado                               |           |
-| 6   | Cambio permitido (PATCH) y verificación en la web         | 200; el cambio se ve en la web                  |           |
-| 7   | POST `/api/auth/salir`                                    | 204 sin cuerpo                                  |           |
-| 8   | GET `/api/auth/sesion`                                    | 401                                             |           |
-| 9   | POST, PUT, PATCH y DELETE sin cookie                      | 401 en los cuatro                               |           |
-| 10  | GET del registro tras los intentos anteriores             | 200, datos intactos                             |           |
-| 11  | Login de nuevo; escritura con datos inválidos             | 400                                             |           |
-| 12  | Escritura con ID válido inexistente                       | 404                                             |           |
+| #   | Solicitud                                                 | Esperado            | Observado        |
+| --- | --------------------------------------------------------- | ------------------- | ---------------- |
+| 1   | POST `/api/auth/registro` con `{"email","clave"}` válidos | 201, `id` y `email` | 201 "usuario": { |
+
+        "id": "6b1b56dcaca570eb1a819e7c",
+        "email": "estudiante1@example.com"
+    }      |
+
+| 2 | Repetir el registro | 409 | 409 "error": "No se pudo registrar ese email. Usá otro o iniciá sesión."
+|
+| 3 | POST `/api/auth/login` con el mismo JSON | 200 y cookie `reservas.sid` | 200 "usuario": {
+"id": "6b1b56dcaca570eb1a819e7c",
+"email": "estudiante1@example.com"
+}|
+| 4 | GET `/api/auth/sesion` | 200, `id` y `email`, sin `clave` ni `claveHash` | |
+| 5 | Crear una reserva válida (con sesión) | 201 y ID guardado | |
+| 6 | Cambio permitido (PATCH) y verificación en la web | 200; el cambio se ve en la web | |
+| 7 | POST `/api/auth/salir` | 204 sin cuerpo | |
+| 8 | GET `/api/auth/sesion` | 401 | |
+| 9 | POST, PUT, PATCH y DELETE sin cookie | 401 en los cuatro | |
+| 10 | GET del registro tras los intentos anteriores | 200, datos intactos | |
+| 11 | Login de nuevo; escritura con datos inválidos | 400 | |
+| 12 | Escritura con ID válido inexistente | 404 | |
 
 ### Navegador
 
